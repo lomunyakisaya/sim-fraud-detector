@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}SIM Registration System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="{{ url_for('index') }}">SIM Registration System</a>
+            <nav aria-label="Main navigation">
+                <a href="{{ url_for('index') }}">Dashboard</a>
+                <a href="{{ url_for('register') }}">Register SIM</a>
+                <a href="{{ url_for('records') }}">Records</a>
+                <a href="{{ url_for('alerts') }}">Fraud alerts</a>
+                <a href="{{ url_for('reports') }}">Reports</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <section class="messages" aria-label="Notifications">
+                    {% for category, message in messages %}
+                        <p class="message message-{{ category }}" role="status">{{ message }}</p>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        SIM Registration and Fraud Detection System
+    </footer>
+</body>
+</html>

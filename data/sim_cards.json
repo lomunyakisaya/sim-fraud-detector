@@ -1,0 +1,16 @@
+[
+  {
+    "sim_number": "071234567",
+    "provider": "Safaricom",
+    "active": true,
+    "national_id": "654324567890",
+    "registered_at": "2026-12-27T12:33:28+00:00"
+  },
+  {
+    "sim_number": "0182827273",
+    "provider": "Telkom",
+    "active": true,
+    "national_id": "654324567890",
+    "registered_at": "2026-12-27T12:49:28+00:00"
+  }
+]

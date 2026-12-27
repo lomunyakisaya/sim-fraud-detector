@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Registration Records | SIM Registration System{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div><p class="eyebrow">Customer directory</p><h1>Registration records</h1><p class="muted">Search by customer name, identification number or SIM number.</p></div>
+</section>
+<form class="search-form" method="get" action="{{ url_for('records') }}">
+    <label class="sr-only" for="record-search">Search registration records</label>
+    <input id="record-search" name="q" value="{{ search_term }}" placeholder="Enter a name, ID or SIM number">
+    <button class="button button-secondary" type="submit">Search</button>
+    {% if search_term %}<a class="text-link" href="{{ url_for('records') }}">Clear</a>{% endif %}
+</form>
+<section class="panel">
+    {% if records %}
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Customer</th><th>Identification number</th><th>Contact</th><th>SIM number</th><th>Provider</th><th>Status</th></tr></thead>
+                <tbody>
+                {% for record in records %}
+                    <tr>
+                        <td>{{ record.full_name }}</td><td>{{ record.national_id }}</td>
+                        <td>{{ record.contact_number }}{% if record.email %}<br><span class="muted">{{ record.email }}</span>{% endif %}</td>
+                        <td>{{ record.sim_number }}</td><td>{{ record.provider }}</td>
+                        <td><span class="status {% if record.status == 'Active' %}status-active{% else %}status-inactive{% endif %}">{{ record.status }}</span></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="empty-state">{% if search_term %}No records matched that search.{% else %}No SIM cards have been registered yet.{% endif %}</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Reports | SIM Registration System{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div><p class="eyebrow">CSV exports</p><h1>Registration reports</h1><p class="muted">The report is generated from the saved registration records.</p></div>
+</section>
+<section class="panel report-panel">
+    <h2>Registration records</h2>
+    <p>{{ report.registration_count }} registered SIM card{% if report.registration_count != 1 %}s{% endif %} included in the CSV export.</p>
+    <form method="post"><button class="button" type="submit">Download registration CSV</button></form>
+</section>
+<section class="panel">
+    <h2>SIM cards by provider</h2>
+    {% if report.provider_totals %}
+        <div class="table-wrap"><table>
+            <thead><tr><th>Network provider</th><th>Registered SIM cards</th></tr></thead>
+            <tbody>{% for provider, total in report.provider_totals.items() %}<tr><td>{{ provider }}</td><td>{{ total }}</td></tr>{% endfor %}</tbody>
+        </table></div>
+    {% else %}<p class="empty-state">No registrations are available for this report.</p>{% endif %}
+</section>
+{% endblock %}

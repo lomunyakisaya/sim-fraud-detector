@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Fraud Alerts | SIM Registration System{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div><p class="eyebrow">Administrator review</p><h1>Fraud alerts</h1><p class="muted">An alert is a warning for investigation, not proof of wrongdoing.</p></div>
+</section>
+{% if alerts %}
+    <div class="alert-list">
+    {% for alert in alerts %}
+        <article class="panel alert-card">
+            <div class="panel-heading">
+                <div><h2>{{ alert.reason }}</h2><p class="muted">{{ alert.created_at|replace("T", " ") }} · ID {{ alert.national_id }}</p></div>
+                <span class="status {% if alert.status == 'Pending' %}status-pending{% else %}status-resolved{% endif %}">{{ alert.status }}</span>
+            </div>
+            <p><strong>SIM:</strong> {{ alert.sim_number }} <span class="muted">({{ alert.provider }})</span></p>
+            {% if alert.status == "Pending" %}
+                <form method="post" class="resolution-form">
+                    <input type="hidden" name="alert_id" value="{{ alert.alert_id }}">
+                    <label>Administrator name<input name="administrator_name" value="Administrator" required></label>
+                    <label>Decision / review notes<textarea name="decision" rows="2" required minlength="3"></textarea></label>
+                    <button class="button button-secondary" type="submit">Record decision</button>
+                </form>
+            {% else %}
+                <p><strong>Decision:</strong> {{ alert.decision }}</p>
+                <p class="muted">Reviewed by {{ alert.resolved_by }} on {{ alert.resolved_at|replace("T", " ") }}</p>
+            {% endif %}
+        </article>
+    {% endfor %}
+    </div>
+{% else %}
+    <section class="panel"><p class="empty-state">There are no fraud alerts to review.</p></section>
+{% endif %}
+{% endblock %}

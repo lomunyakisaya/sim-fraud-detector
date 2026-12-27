@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | SIM Registration System{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">SIM administration</p>
+        <h1>Dashboard</h1>
+        <p class="muted">An overview of customer and SIM registration activity.</p>
+    </div>
+    <a class="button" href="{{ url_for('register') }}">Register a SIM</a>
+</section>
+{% if data_error %}
+    <p class="message message-error">{{ data_error }}</p>
+{% endif %}
+<section class="summary-grid" aria-label="Registration totals">
+    <article class="summary-card"><span>Total customers</span><strong>{{ summary.customer_count }}</strong></article>
+    <article class="summary-card"><span>Registered SIM cards</span><strong>{{ summary.sim_count }}</strong></article>
+    <article class="summary-card"><span>Active SIM cards</span><strong>{{ summary.active_count }}</strong></article>
+    <article class="summary-card"><span>Pending fraud alerts</span><strong>{{ summary.alert_count }}</strong></article>
+</section>
+<section class="panel">
+    <div class="panel-heading">
+        <div><h2>Recent fraud alerts</h2><p class="muted">Alerts are for review and are not proof of wrongdoing.</p></div>
+        <a href="{{ url_for('alerts') }}">View all alerts</a>
+    </div>
+    {% if recent_alerts %}
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Date</th><th>Identification number</th><th>SIM number</th><th>Reason</th><th>Status</th></tr></thead>
+                <tbody>
+                {% for alert in recent_alerts %}
+                    <tr>
+                        <td>{{ alert.created_at|replace("T", " ") }}</td>
+                        <td>{{ alert.national_id }}</td>
+                        <td>{{ alert.sim_number }}</td>
+                        <td>{{ alert.reason }}</td>
+                        <td><span class="status status-pending">{{ alert.status }}</span></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="empty-state">There are no fraud alerts to review.</p>
+    {% endif %}
+</section>
+{% endblock %}

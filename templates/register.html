@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Register SIM | SIM Registration System{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div><p class="eyebrow">New registration</p><h1>Register a SIM</h1><p class="muted">An existing profile is reused when its identification number is already on file.</p></div>
+</section>
+<form class="panel form-panel" method="post">
+    <fieldset>
+        <legend>Customer details</legend>
+        <div class="form-grid">
+            <label>Full name<input name="full_name" autocomplete="name" required minlength="2"></label>
+            <label>National identification number<input name="national_id" required minlength="5" maxlength="20"></label>
+            <label>Contact number<input name="contact_number" type="tel" autocomplete="tel" required minlength="7"></label>
+            <label>Email address <span class="muted">(optional)</span><input name="email" type="email" autocomplete="email"></label>
+        </div>
+    </fieldset>
+    <fieldset>
+        <legend>SIM details</legend>
+        <div class="form-grid">
+            <label>SIM number<input name="sim_number" inputmode="numeric" pattern="[0-9]{7,20}" required></label>
+            <label>Network provider
+                <select name="provider" required>
+                    <option value="">Select a provider</option>
+                    <option>Safaricom</option><option>Airtel</option><option>Telkom</option>
+                </select>
+            </label>
+        </div>
+    </fieldset>
+    <div class="form-actions"><button class="button" type="submit">Save registration</button></div>
+</form>
+{% endblock %}
